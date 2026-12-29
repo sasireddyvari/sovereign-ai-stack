@@ -28,7 +28,7 @@ flowchart TD
 - Developed request counters, latency metrics, automated tests, a gateway benchmark and CI validation.
 - Added a non-root Docker image and configurable GPU-serving instructions.
 
-## Advantages and trade-offs
+## Gateway design
 
 | Design | Advantage |
 | --- | --- |
@@ -38,7 +38,7 @@ flowchart TD
 | Admission controls | Bounds request volume, concurrent inference and requested output length |
 | Aggregate metrics | Exposes route and outcome counts without recording prompt contents |
 
-An LLM is a reasoning component, not a replacement for every task. Extend deterministic handling for known business rules outside the model. The current automatic route is a character-count heuristic, not a semantic complexity classifier or quality guarantee.
+Known commands bypass inference. Automatic routing uses a character-count heuristic; application-specific semantic routing can be added separately.
 
 ## Installation and usage
 
